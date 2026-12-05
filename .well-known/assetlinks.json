@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.gammadev.focustoday.staging",
+      "sha256_cert_fingerprints": [
+        "FA:C6:17:45:DC:09:03:78:6F:B9:ED:E6:2A:96:2B:39:9F:73:48:F0:BB:6F:89:9B:83:32:66:75:91:03:3B:9C",
+        "46:DC:DC:49:1D:7C:01:04:56:39:00:DD:0B:D9:89:DF:7F:B0:0B:19:9F:DF:0D:B9:A0:A5:EF:35:23:E9:37:09"
+      ]
+    }
+  }
+]
