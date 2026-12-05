@@ -1,11 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InBubble</title>
-</head>
-<body>
-<p>InBubble</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>InBubble</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f5f5;
+        --card: #ffffff;
+        --text: #3d4050;
+        --muted: #8b8d96;
+        --primary: #4773fa;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15141c;
+          --card: #23222d;
+          --text: #f2f3f7;
+          --muted: #9a9ca6;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        align-items: center;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        justify-content: center;
+        margin: 0;
+        min-height: 100vh;
+        padding: 24px;
+      }
+      main {
+        background: var(--card);
+        border-radius: 24px;
+        max-width: 420px;
+        padding: 32px 24px;
+        text-align: center;
+        width: 100%;
+      }
+      .bubble {
+        background: radial-gradient(circle at 35% 30%, #ffffff 0, #c9d7ff 35%, #4773fa 100%);
+        border-radius: 50%;
+        height: 72px;
+        margin: 0 auto 20px;
+        width: 72px;
+      }
+      h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 0 0 8px;
+      }
+      p {
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+        margin: 0 0 24px;
+      }
+      a.button {
+        background: var(--primary);
+        border-radius: 999px;
+        color: #ffffff;
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 16px;
+        text-decoration: none;
+      }
+      small {
+        color: var(--muted);
+        display: block;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="bubble" aria-hidden="true"></div>
+      <h1 id="title">InBubble</h1>
+      <p id="body">Focus timer and focus groups for Android.</p>
+      <a
+        class="button"
+        id="store"
+        href="https://play.google.com/store/apps/details?id=com.gammadev.focustoday"
+        >Get InBubble on Google Play</a
+      >
+      <small id="hint"></small>
+    </main>
+    <script>
+      // GitHub Pages serves this file for every address the site does not
+      // have, including invite links (/g/<code>). The app opens those links
+      // itself when it is installed; this page is what everyone else sees.
+      (function () {
+        var invite = /^\/g\/[^/]+/.test(location.pathname);
+        var arabic = (navigator.language || '').toLowerCase().indexOf('ar') === 0;
+        var text = arabic
+          ? {
+              title: 'دُعيت للتركيز معًا',
+              body: 'افتح هذا الرابط على هاتف أندرويد مثبّت عليه InBubble للانضمام إلى المجموعة.',
+              store: 'حمّل InBubble من Google Play',
+              hint: 'بعد التثبيت، اضغط رابط الدعوة مرة أخرى.',
+              plain: 'مؤقّت تركيز ومجموعات تركيز لأندرويد.',
+            }
+          : {
+              title: 'You’re invited to focus together',
+              body: 'Open this link on an Android phone with InBubble installed to join the group.',
+              store: 'Get InBubble on Google Play',
+              hint: 'After installing, tap the invite link again.',
+              plain: 'Focus timer and focus groups for Android.',
+            };
+        if (arabic) {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+        document.getElementById('store').textContent = text.store;
+        document.getElementById('body').textContent = invite ? text.body : text.plain;
+        if (invite) {
+          document.getElementById('title').textContent = text.title;
+          document.getElementById('hint').textContent = text.hint;
+        }
+      })();
+    </script>
+  </body>
 </html>
