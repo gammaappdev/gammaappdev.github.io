@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InBubble: Focus Study Timer</title>
+<meta name="description" content="InBubble is a focus and study timer for Android. Put your phone down and get it done.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #5c5c5c;
+    --accent: #4773fa; --on-accent: #ffffff; --rule: #e4e4e7; --card: #f6f7f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121214; --fg: #ececee; --muted: #a0a0a8;
+      --accent: #7b9bff; --on-accent: #0d1020; --rule: #2a2a2e; --card: #1c1c20;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 4rem 1.25rem 3rem; min-height: 100vh;
+    background: var(--bg); color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 34rem; margin: 0 auto; text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 22px; display: block; margin: 0 auto 1.5rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -.02em; }
+  .tagline { font-size: 1.15rem; color: var(--muted); margin: 0 0 2rem; }
+  .button {
+    display: inline-block; padding: .8rem 1.6rem; border-radius: 999px;
+    background: var(--accent); color: var(--on-accent);
+    font-weight: 600; text-decoration: none;
+  }
+  ul {
+    list-style: none; margin: 2.5rem 0 0; padding: 1.25rem 1.5rem;
+    background: var(--card); border-radius: 12px; text-align: left;
+  }
+  li { padding: .45rem 0; }
+  li + li { border-top: 1px solid var(--rule); }
+  li strong { display: block; }
+  li span { color: var(--muted); font-size: .95rem; }
+  footer {
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule);
+    color: var(--muted); font-size: .9rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<img class="icon" src="icon.png" alt="InBubble app icon" width="96" height="96">
+<h1>InBubble</h1>
+<p class="tagline">Put your phone down. Get it done.</p>
+
+<a class="button" href="https://play.google.com/store/apps/details?id=com.gammadev.focustoday">Get it on Google Play</a>
+
+<ul>
+  <li><strong>Focus timer</strong><span>Pomodoro or your own rhythm, with breaks built in.</span></li>
+  <li><strong>Strict Mode</strong><span>Flip your phone, block distracting apps, or stay in the app until you finish.</span></li>
+  <li><strong>See your progress</strong><span>Daily goal, streaks and statistics for every focus area.</span></li>
+  <li><strong>Optional account</strong><span>Sign in with Google to back up your progress. The app works fully without one.</span></li>
+</ul>
+
+<footer>
+  <p>InBubble (formerly Focus Today) is published by Gamma Development.</p>
+  <p>
+    <a href="https://gammaappdev.github.io/focustoday-legal/privacy-policy.html">Privacy Policy</a>
+    &middot;
+    <a href="mailto:gamma.app.dev@gmail.com">Contact</a>
+  </p>
+</footer>
+
+</main>
+</body>
+</html>
